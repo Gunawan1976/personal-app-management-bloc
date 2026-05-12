@@ -4,9 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vcc_remake_bloc/features/home_page/presentation/home/home_bloc.dart';
+import 'package:vcc_remake_bloc/features/home_page/presentation/pages/calender_page.dart';
+import 'package:vcc_remake_bloc/features/task/presentation/task_pages.dart';
 import 'package:vcc_remake_bloc/shared/widget/custom_text_widget.dart';
 
 import '../../../../core/enum.dart';
+import '../../../schedule/presentation/pages/schedule_pages.dart';
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -89,7 +92,11 @@ class _HomePagesState extends State<HomePages> {
                     padding: EdgeInsets.symmetric(vertical: 4.h),
                     child: ListTile(
                       onTap: () {
-                        context.push('/detail-produk/${state.listProduk?[index].id}');
+                        // context.push('/detail-produk/${state.listProduk?[index].id}');
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const TaskPages()),
+                        );
                       },
                       contentPadding: EdgeInsetsGeometry.all(8),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

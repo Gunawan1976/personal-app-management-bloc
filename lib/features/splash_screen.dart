@@ -28,11 +28,12 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (!mounted) return;
 
-    if (token == null || token.isEmpty) {
-      context.go('/login');
-    } else {
-      context.go('/home');
-    }
+    // if (token == null || token.isEmpty) {
+    //   context.go('/login');
+    // } else {
+    //   context.go('/home');
+    // }
+    context.go('/home');
   }
 
   @override

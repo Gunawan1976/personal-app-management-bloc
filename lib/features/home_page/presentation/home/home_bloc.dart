@@ -1,5 +1,5 @@
-import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:vcc_remake_bloc/features/home_page/domain/entities/produk_entities.dart';
 import 'package:vcc_remake_bloc/features/home_page/domain/use_cases/produk_usecase.dart';
@@ -7,14 +7,14 @@ import 'package:vcc_remake_bloc/features/home_page/domain/use_cases/produk_useca
 import '../../../../core/data_state.dart';
 import '../../../../core/enum.dart';
 
-
 part 'home_event.dart';
 part 'home_state.dart';
+part 'home_bloc.freezed.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final GetProdukUseCase getProdukUseCase;
 
-  HomeBloc({required this.getProdukUseCase}) : super(HomeState()) {
+  HomeBloc({required this.getProdukUseCase}) : super(const HomeState()) {
     on<GetProduk>(_onGetProduk);
   }
 

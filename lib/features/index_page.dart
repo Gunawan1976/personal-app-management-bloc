@@ -23,18 +23,23 @@ class IndexPage extends StatelessWidget {
       body: navigationShell,
       bottomNavigationBar: BottomNavigationBar(
         selectedItemColor: Colors.blue,
+        unselectedItemColor: Colors.grey,
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(Icons.home, size: 24.sp),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.search, size: 24.sp),
-            label: 'Search',
+            icon: Icon(Icons.date_range, size: 24.sp),
+            label: 'Schedule',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person, size: 24.sp),
-            label: 'Profile',
+            icon: Icon(Icons.task, size: 24.sp),
+            label: 'Task',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings, size: 24.sp),
+            label: 'Setting',
           ),
         ],
         currentIndex: navigationShell.currentIndex,

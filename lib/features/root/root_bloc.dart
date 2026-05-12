@@ -1,10 +1,10 @@
 import 'dart:async';
-
-import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'root_event.dart';
 part 'root_state.dart';
+part 'root_bloc.freezed.dart';
 
 class RootBloc extends Bloc<RootEvent, RootState> {
   Timer? _timer;
@@ -22,8 +22,6 @@ class RootBloc extends Bloc<RootEvent, RootState> {
         ),
       );
     });
-
-
   }
 
   void _onStartTimer(StartGlobalTimer event, Emitter<RootState> emit) {
@@ -31,7 +29,7 @@ class RootBloc extends Bloc<RootEvent, RootState> {
 
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!isClosed) {
-        add(TickEvent());
+        add(const RootEvent.tickEvent());
       }
     });
   }
@@ -44,7 +42,7 @@ class RootBloc extends Bloc<RootEvent, RootState> {
     ));
 
     if (_seconds % 300 == 0) {
-      add(FiveMinutesPassed());
+      add(const RootEvent.fiveMinutesPassed());
     }
   }
 

@@ -4,8 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vcc_remake_bloc/core/utils/app_router.dart';
 import 'package:vcc_remake_bloc/core/utils/util_helper.dart';
-import 'package:vcc_remake_bloc/features/auth/login/presentation/bloc/login_bloc.dart';
-import 'package:vcc_remake_bloc/features/detail_produk/presentation/bloc/single_produk_bloc.dart';
 import 'package:vcc_remake_bloc/features/home_page/presentation/home/home_bloc.dart';
 import 'package:vcc_remake_bloc/shared/widget/custom_text_widget.dart';
 
@@ -14,6 +12,7 @@ import 'core/network/token_cache.dart';
 import 'core/utils/secure_storage_util.dart';
 import 'features/index/index_cubit.dart';
 import 'features/root/root_bloc.dart';
+import 'features/task/presentation/task_bloc/task_bloc.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,9 +28,9 @@ Future<void> main() async {
   runApp(
     MultiBlocProvider(
       providers: [
-        BlocProvider<LoginBloc>(create: (context) => locator()),
+        // BlocProvider<LoginBloc>(create: (context) => locator()),
         BlocProvider<HomeBloc>(create: (context) => locator()),
-        BlocProvider<SingleProdukBloc>(create: (context) => locator(),),
+        // BlocProvider<SingleProdukBloc>(create: (context) => locator(),),
         BlocProvider(
           create: (_) {
             final bloc = RootBloc()..add(StartGlobalTimer());
@@ -40,6 +39,7 @@ Future<void> main() async {
           },
         ),
         BlocProvider<IndexCubit>(create: (context) => IndexCubit()),
+        BlocProvider<TaskBloc>(create: (context) => TaskBloc()..add(LoadTasks())),
       ],
       child: const MyApp(),
     ),
